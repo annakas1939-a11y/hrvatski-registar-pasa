@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hrvatski Registar Hipoalergijskih Pasa - Službeni Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container">
+            <span>Republika Hrvatska | Ministarstvo Poljoprivrede</span>
+            <span>Kontakt: registar@hipopsi.hr | Tel: +385 1 234 5678</span>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="coat-of-arms"></div>
+                <div class="header-text">
+                    <h1>HRVATSKI REGISTAR HIPOALERGIJSKIH PASA</h1>
+                    <p class="subtitle">Službena evidencija certificiranih hipoalergenskih pasmina | Ministarstvo Poljoprivrede RH</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="info-banner">
+            <strong>Napomena:</strong> Svi psi navedeni u ovom registru su službeno certificirani i registrirani sukladno Zakonu o dobrobiti životinja (NN 102/17) i Pravilniku o hipoalergenskim pasminama pasa.
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-number">247</div>
+                <div class="stat-label">Ukupno registriranih</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">18</div>
+                <div class="stat-label">Certificiranih pasmina</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">142</div>
+                <div class="stat-label">Aktivnih uzgajivača</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">2025</div>
+                <div class="stat-label">Tekuća godina</div>
+            </div>
+        </div>
+
+        <div class="search-section">
+            <h2 class="section-title">Pretraživanje Registra</h2>
+            <div class="search-grid">
+                <input type="text" id="searchInput" placeholder="Registracijski broj, broj čipa ili ime psa...">
+                <input type="text" id="ownerSearch" placeholder="Ime vlasnika...">
+                <button onclick="searchDogs()">Pretraži</button>
+            </div>
+            <div class="filters">
+                <select id="breedFilter" onchange="filterDogs()">
+                    <option value="">Sve pasmine</option>
+                    <option value="Havanezer">Havanezer</option>
+                    <option value="Pudl">Pudl</option>
+                    <option value="Maltezer">Maltezer</option>
+                    <option value="Bichon Frise">Bichon Frise</option>
+                    <option value="Portugalski vodeni pas">Portugalski vodeni pas</option>
+                    <option value="Irski vodeni španjel">Irski vodeni španjel</option>
+                    <option value="Yorkshire Terier">Yorkshire Terier</option>
+                </select>
+                <select id="yearFilter" onchange="filterDogs()">
+                    <option value="">Sve godine registracije</option>
+                    <option value="2025">2025</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                    <option value="2022">2022</option>
+                    <option value="2021">2021</option>
+                </select>
+                <select id="regionFilter" onchange="filterDogs()">
+                    <option value="">Sve županije</option>
+                    <option value="Grad Zagreb">Grad Zagreb</option>
+                    <option value="Splitsko-dalmatinska">Splitsko-dalmatinska</option>
+                    <option value="Primorsko-goranska">Primorsko-goranska</option>
+                    <option value="Osječko-baranjska">Osječko-baranjska</option>
+                    <option value="Istarska">Istarska</option>
+                    <option value="Varaždinska">Varaždinska</option>
+                </select>
+                <select id="statusFilter" onchange="filterDogs()">
+                    <option value="">Svi statusi</option>
+                    <option value="Aktivan">Aktivan</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="results-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Reg. broj</th>
+                        <th>Ime psa</th>
+                        <th>Pasmina</th>
+                        <th>Vlasnik</th>
+                        <th>Broj čipa</th>
+                        <th>Županija</th>
+                        <th>Datum cert.</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="resultsTable">
+                </tbody>
+            </table>
+            <div class="pagination" id="pagination"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p><strong>Hrvatski registar hipoalergijskih pasa</strong></p>
+            <p style="margin-top: 10px; font-size: 13px;">© 2025 Ministarstvo Poljoprivrede Republike Hrvatske | Sva prava pridržana</p>
+            <p style="margin-top: 10px; font-size: 13px;">Ulica grada Vukovara 78, 10000 Zagreb | OIB: 12345678901</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
